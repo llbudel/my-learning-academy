@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#315cbb">
+<title>My Learning Academy 2.7</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="top"><div><div class="brand">✦ My Learning Academy</div><div class="sub" id="tagline">Învățare inteligentă · Oriunde · Offline</div></div><select id="lang" aria-label="Language"><option value="ro">Română</option><option value="de">Deutsch (modul de limbă)</option></select></div></header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="row"><span class="pill" id="coursePill">MY LEARNING ACADEMY · v2.5</span><span class="small muted" id="weekLabel">3 săptămâni</span></div>
+  <h1 id="welcome">Ce vrei să înveți astăzi?</h1>
+  <p class="muted" id="intro">Alege un obiect de studiu, apoi un domeniu și o lecție.</p>
+  <div class="row"><strong id="overallLabel">Progres general</strong><strong id="percent">0%</strong></div>
+  <div class="progress"><span id="bar"></span></div>
+  <div class="row small muted"><span id="doneText">0 lecții finalizate</span><span id="scoreText">0 răspunsuri corecte</span></div>
+ </div>
+
+<section id="subjectPicker" class="lesson">
+ <h2>Alege materia</h2>
+ <div class="grid subject-grid">
+  <button class="subject-card" onclick="selectSubject('math')"><span>➗</span><strong>Matematică</strong><small>Clasa a VI-a · lecții extinse</small><em>Disponibil</em></button>
+  <button class="subject-card" onclick="selectSubject('german')"><span>🔤</span><strong>Limba germană</strong><small>Ortografie și dictări în limba germană</small><em>Disponibil</em></button>
+  <button class="subject-card" onclick="selectSubject('romanian')"><span>📖</span><strong>Limba română</strong><small>Lectură, gramatică și scriere</small><em>În pregătire</em></button>
+  <button class="subject-card" onclick="selectSubject('biology')"><span>🧬</span><strong>Biologie</strong><small>Noțiuni și recapitulări</small><em>În pregătire</em></button>
+  <button class="subject-card" onclick="selectSubject('history')"><span>🏛️</span><strong>Istorie</strong><small>Evenimente și cronologie</small><em>În pregătire</em></button>
+  <button class="subject-card" onclick="selectSubject('geography')"><span>🌍</span><strong>Geografie</strong><small>Hărți și fenomene</small><em>În pregătire</em></button>
+ </div>
+</section>
+<section id="topicPicker" class="lesson hidden">
+ <button class="secondary" onclick="backToSubjects()">← Materii</button>
+ <h2 style="margin-top:14px">Alege domeniul</h2>
+ <div id="topicCards" class="grid"></div>
+</section>
+<section id="subjectNotice" class="card lesson hidden">
+ <button class="secondary" onclick="backToSubjects()">← Materii</button>
+ <h2 id="noticeTitle">Modul în pregătire</h2>
+ <p class="muted" id="noticeText">Conținutul va fi adăugat ulterior.</p>
+</section>
+<section id="mathWorkspace" class="hidden">
+ <button class="secondary" style="margin-top:14px" onclick="backToTopics()">← Domenii</button>
+ <h2 id="chosenTopicTitle" style="margin-top:14px">Lecții</h2>
+</section>
+
+ <nav><button class="active" data-tab="lessons" id="tabLessons">Lecții</button><button data-tab="plan" id="tabPlan">Plan de 3 săptămâni</button><button data-tab="tests" id="tabTests">Teste</button><button data-tab="parent" id="tabParent">Părinte</button><button data-tab="dictation" id="tabDictation">Diktate</button></nav>
+ <div id="lessons" class="grid"></div>
+ <div id="plan" class="hidden lesson"></div>
+ <div id="tests" class="hidden lesson"></div>
+ <div id="parent" class="hidden lesson"></div><div id="dictation" class="hidden lesson"></div>
+</section>
+<section id="study" class="hidden">
+ <div class="overviewbar"><button class="overview-main" id="back">⌂ Înapoi la materia principală</button></div>
+ <div class="hero lesson">
+  <span class="pill" id="lessonNo">LECȚIA 1</span><h1 id="lessonTitle"></h1><p class="muted" id="lessonDesc"></p>
+  <h3 id="learnTitle">Învață</h3><div id="theory"></div>
+ </div>
+ <div class="card lesson"><h2 id="practiceTitle">Exersează</h2><div id="tasks"></div></div>
+ <div class="card lesson"><h2 id="pencilTitle">Scrie și desenează</h2><p class="muted" id="pencilDesc">Folosește degetul sau Apple Pencil pentru calcule și construcții.</p>
+  <div class="inktools"><label>Instrument de scriere <select id="inkMode"><option value="all">Creion și deget</option><option value="pen">Doar Apple Pencil</option></select></label><label>Culoare <select id="inkColor"><option value="#244c9e">Albastru</option><option value="#20242b">Negru</option><option value="#d64b4b">Roșu</option><option value="#18865b">Verde</option></select></label><label>Grosime <input id="inkWidth" type="range" min="2" max="10" value="4"></label><span class="muted small" id="penStatus">Zona de desen este pregătită</span></div><canvas id="pad" width="1000" height="460"></canvas><div class="canvasbar"><button id="undo">↶ Anulează</button><button id="clear">Șterge desenul</button></div>
+ </div>
+ <div class="row lesson"><button class="secondary" id="prev">← Lecția anterioară</button><button class="primary" id="finish">Finalizează lecția ✓</button></div>
+</section>
+</main><footer>My Learning Academy · Învățare · Matematică și fizică v2.8 · Offline</footer>
+<script src="js/app.js" defer></script>
+</body></html>

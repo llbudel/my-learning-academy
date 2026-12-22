@@ -1,0 +1,9 @@
+{
+  "name": "My Learning Academy",
+  "short_name": "Learning Academy",
+  "lang": "ro",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#315cbb"
+}
